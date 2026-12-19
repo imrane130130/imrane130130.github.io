@@ -834,13 +834,13 @@
     </div>
   </div>
 
-  <!-- SIMULATED AD PREVIEW MODAL -->
+  <!-- SIMULATED SPONSORED MODAL -->
   <div id="screen-ad" class="overlay hidden" style="z-index:60;">
     <div class="card" style="max-width:360px;">
-      <div class="title-badge" style="background:var(--purple); margin-bottom:8px;">AD PREVIEW</div>
+      <div class="title-badge" style="background:var(--purple); margin-bottom:8px;">SPONSORED</div>
       <h3 id="ad-title" style="margin:6px 0; font-size:20px;">Playing reward ad...</h3>
       <p style="color:var(--text-muted); font-family:'Nunito',sans-serif; font-weight:700; font-size:13px; margin:0;">
-        Live AdMob / AdSense / Poki / CrazyGames ad plugs straight into <code>AdSDK</code>.
+        Thanks for supporting Sunday Lot! Your reward unlocks in a moment.
       </p>
       <div class="ad-bar-wrap"><div id="ad-bar-fill" class="ad-bar-fill"></div></div>
       <div id="ad-timer" style="font-weight:700; color:var(--yellow); font-size:16px;">3s</div>
@@ -861,12 +861,17 @@
      ===================================================================== */
   const AdSDK = {
     isAdFree: false,
+    smartlinkUrl: 'https://araplhn.org/4/6fddeebf8366259569469a6c168ffebd',
     levelsSinceInterstitial: 0,
     interstitialEvery: 3,
 
     showRewarded(onReward, onClose) {
-      // Connect your real Rewarded Ad SDK call here
-      runSimulatedAd(true, onReward, onClose);
+      if (this.smartlinkUrl) {
+        try {
+          window.open(this.smartlinkUrl, '_blank', 'noopener,noreferrer');
+        } catch (e) {}
+      }
+      runAdRewardTimer(true, onReward, onClose);
     },
 
     showInterstitial(onClose) {
@@ -877,17 +882,16 @@
         return;
       }
       this.levelsSinceInterstitial = 0;
-      // Connect your real Interstitial Ad SDK call here
-      runSimulatedAd(false, null, onClose);
+      runAdRewardTimer(false, null, onClose);
     }
   };
 
   let adInterval = null;
-  function runSimulatedAd(isRewarded, onReward, onClose) {
+  function runAdRewardTimer(isRewarded, onReward, onClose) {
     const overlay = document.getElementById('screen-ad');
     const bar = document.getElementById('ad-bar-fill');
     const timerEl = document.getElementById('ad-timer');
-    document.getElementById('ad-title').textContent = isRewarded ? 'Playing reward ad...' : 'Short ad break...';
+    document.getElementById('ad-title').textContent = isRewarded ? 'Claiming your reward...' : 'Loading next level...';
     overlay.classList.remove('hidden');
     let elapsed = 0;
     const total = isRewarded ? 2000 : 1300;
@@ -2600,5 +2604,6 @@
   };
 })();
 </script>
+<script data-cfasync="false" src="https://bauval.org/14/9df7629b3de5fffefbe7ebe640126c96"></script>
 </body>
 </html>
